@@ -1675,7 +1675,7 @@
     "frictionCoef": 0.5
    },
    {
-    "nodeWeight": "$=1+$dt_bus_standees*75/8"
+    "nodeWeight": "$=10+$dt_bus_standees*75/8"
    },
    {
     "group": ""

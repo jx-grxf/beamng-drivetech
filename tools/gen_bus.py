@@ -367,13 +367,19 @@ def shock_part(s):
     }
 
 
+LOAD_NODE_MIN_WEIGHT = 10
+
+
 def load_part(fam, load):
     """Standing passengers as ballast on the low floor. Seated ones come from the seat occupant slots."""
     rows = load["rows"]
     all_rows = sorted(load["y"])
     nodes = [["id", "posX", "posY", "posZ"], {"collision": False}, {"selfCollision": False},
              {"nodeMaterial": "|NM_METAL"}, {"frictionCoef": 0.5},
-             {"nodeWeight": "$=1+$dt_bus_standees*75/%d" % (len(rows) * 2)}, {"group": ""}]
+             # 10 kg floor per node: at 1 kg each node hangs on five 6 MN/m beams, omega*dt = 2.7 at
+             # 2000 Hz is past the explicit integrator's limit of 2 and the bus exploded on spawn.
+             # At 10 kg omega*dt = 0.87. The 80 kg this adds is noise on a 12 t bus.
+             {"nodeWeight": "$=%d+$dt_bus_standees*75/%d" % (LOAD_NODE_MIN_WEIGHT, len(rows) * 2)}, {"group": ""}]
     beams = [["id1:", "id2:"], {"beamPrecompression": 1, "beamType": "|NORMAL", "beamLongBound": 1, "beamShortBound": 1},
              {"beamSpring": 6001000, "beamDamp": 600}, {"beamDeform": "FLT_MAX", "beamStrength": "FLT_MAX"}]
     for i, row in enumerate(rows, 1):
