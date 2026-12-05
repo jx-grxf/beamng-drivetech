@@ -1,0 +1,7 @@
+{
+"driveTechBus_toggleESP"           :{"cat":"vehicle", "order": 91.0, "ctx": "vlua", "onDown": "if driveTechBus then driveTechBus.toggleESP() end", "title": "DriveTech Bus: ESP off / on", "desc": "Switch the bus ESP and rollover protection off" },
+"driveTechBus_toggleASR"           :{"cat":"vehicle", "order": 91.1, "ctx": "vlua", "onDown": "if driveTechBus then driveTechBus.toggleASR() end", "title": "DriveTech Bus: ASR off / on", "desc": "Switch the traction control (ASR) off to free the bus in snow. ESP stays on." },
+"driveTechBus_toggleRetarderPedal" :{"cat":"vehicle", "order": 91.2, "ctx": "vlua", "onDown": "if driveTechBus then driveTechBus.toggleRetarderPedal() end", "title": "DriveTech Bus: Retarder on the brake pedal", "desc": "First part of the brake pedal works the retarder only" },
+"driveTechBus_retarderUp"          :{"cat":"vehicle", "order": 91.3, "ctx": "vlua", "onDown": "if driveTechBus then driveTechBus.changeRetarderStage(1) end", "title": "DriveTech Bus: Retarder stage up", "desc": "Works on every Wentward bus" },
+"driveTechBus_retarderDown"        :{"cat":"vehicle", "order": 91.4, "ctx": "vlua", "onDown": "if driveTechBus then driveTechBus.changeRetarderStage(-1) end", "title": "DriveTech Bus: Retarder stage down", "desc": "Works on every Wentward bus" }
+}

@@ -1,0 +1,22 @@
+{
+  "domElement": "<drive-tech-bus-esp></drive-tech-bus-esp>",
+  "name": "DriveTech Bus ESP",
+  "types": [
+    "ui.apps.categories.vehicle_info"
+  ],
+  "description": "ESP, rollover protection, ASR and retarder of the DriveTech bus ESP: warning lamps, live data and switches (ASR off, retarder on the brake pedal, retarder stage).",
+  "css": {
+    "left": "40px",
+    "top": "300px",
+    "width": "300px",
+    "height": "330px",
+    "min-width": "240px",
+    "min-height": "260px"
+  },
+  "author": "jx-grxf",
+  "version": "1.0",
+  "directive": "driveTechBusEsp",
+  "category": "Gameplay",
+  "isAuxiliary": false,
+  "interactive": "required"
+}
