@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 75000,
+  "Configuration": "DriveTech ALPINA B3 S Biturbo Allrad Touring",
+  "Description": "BMW-style ALPINA B3 S Biturbo Allrad Touring (440 PS / 660 Nm, 8-speed Switch-Tronic, 2.813 final drive, approximate data: 0-100 km/h 4.0 s, 300 km/h) with the DriveTech chassis.",
+  "Drivetrain": "AWD"
+}

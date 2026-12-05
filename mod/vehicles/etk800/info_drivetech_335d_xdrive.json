@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 55500,
+  "Configuration": "DriveTech 335d xDrive Touring",
+  "Description": "BMW-style 335d xDrive Touring (313 PS / 630 Nm, ZF 8HP70, 2.563 final drive, BMW data: 0-100 km/h 4.9 s, 250 km/h) with the DriveTech chassis.",
+  "Drivetrain": "AWD"
+}

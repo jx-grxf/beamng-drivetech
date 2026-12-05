@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Manual",
+  "Population": 0,
+  "Value": 35500,
+  "Configuration": "DriveTech 316d Touring (manual)",
+  "Description": "BMW-style 316d Touring (116 PS / 270 Nm, 6-speed manual, 3.077 final drive, BMW data: 0-100 km/h 11.4 s, 200 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

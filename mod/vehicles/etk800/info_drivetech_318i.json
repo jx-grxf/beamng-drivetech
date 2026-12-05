@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 36500,
+  "Configuration": "DriveTech 318i Touring",
+  "Description": "BMW-style 318i Touring (136 PS / 220 Nm, 8-speed Steptronic, 3.231 final drive, BMW data: 0-100 km/h 9.3 s, 210 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 40000,
+  "Configuration": "DriveTech 318d Touring",
+  "Description": "BMW-style 318d Touring (150 PS / 320 Nm, ZF 8HP50, 2.813 final drive, BMW data: 0-100 km/h 8.9 s, 210 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

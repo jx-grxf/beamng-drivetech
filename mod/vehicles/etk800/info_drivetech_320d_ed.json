@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 41000,
+  "Configuration": "DriveTech 320d EfficientDynamics Edition Touring",
+  "Description": "BMW-style 320d EfficientDynamics Edition Touring (163 PS / 400 Nm, ZF 8HP50, 2.813 final drive, BMW data: 0-100 km/h 8.2 s, 222 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

@@ -14,6 +14,7 @@
     "variables": [
         ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
         ["$dt_spring_F", "range", "N/m", "DriveTech Chassis", 30000, 15000, 80000, "Front spring rate", "Spring stiffness", {"stepDis":500, "subCategory":"Front"}],
+        ["$dt_rideheight_F", "range", "+m", "DriveTech Chassis", 0, -0.03, 0.02, "Front ride height", "0 = DriveTech base, M Sport suspension: -0.010 (10 mm lower). Stays put when the spring rate changes", {"stepDis":0.001, "subCategory":"Front"}],
         ["$dt_bump_F", "range", "N/m/s", "DriveTech Chassis", 7000, 2000, 14000, "Front bump damping", "Compression damping (regular mode)", {"stepDis":100, "subCategory":"Front"}],
         ["$dt_rebound_F", "range", "N/m/s", "DriveTech Chassis", 9000, 3000, 18000, "Front rebound damping", "Rebound damping (regular mode)", {"stepDis":100, "subCategory":"Front"}],
     ],
@@ -39,8 +40,8 @@
           {"beamPrecompression":1, "beamType":"|NORMAL"},
           {"beamDeform":15000,"beamStrength":150000},
           {"beamSpring":"$dt_spring_F","beamDamp":0},
-          ["fh4r", "fs1r", {"name":"spring_FR", "precompressionRange":0.065,"soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.1,"decayFactor":20,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
-          ["fh4l", "fs1l", {"name":"spring_FL", "precompressionRange":0.065,"soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.1,"decayFactor":20,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
+          ["fh4r", "fs1r", {"name":"spring_FR", "precompressionRange":"$=0.065 + $dt_rideheight_F - 4000 * (1 / 30000 - 1 / $dt_spring_F)","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.1,"decayFactor":20,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
+          ["fh4l", "fs1l", {"name":"spring_FL", "precompressionRange":"$=0.065 + $dt_rideheight_F - 4000 * (1 / 30000 - 1 / $dt_spring_F)","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.1,"decayFactor":20,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
           //dampers
           {"beamPrecompression":1.0, "beamType":"|BOUNDED", "beamLongBound":1, "beamShortBound":1},
           {"beamSpring":0,"beamDamp":"$dt_bump_F"},
@@ -71,6 +72,7 @@
     "variables": [
         ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
         ["$dt_spring_R", "range", "N/m", "DriveTech Chassis", 34000, 15000, 80000, "Rear spring rate", "Spring stiffness", {"stepDis":500, "subCategory":"Rear"}],
+        ["$dt_rideheight_R", "range", "+m", "DriveTech Chassis", 0, -0.03, 0.02, "Rear ride height", "0 = DriveTech base, M Sport suspension: -0.010 (10 mm lower). Stays put when the spring rate changes", {"stepDis":0.001, "subCategory":"Rear"}],
     ],
     "flexbodies": [
          ["mesh", "[group]:", "nonFlexMaterials"],
@@ -82,8 +84,8 @@
           {"beamPrecompression":1, "beamType":"|NORMAL"},
           {"beamDeform":15000,"beamStrength":150000},
           {"beamSpring":"$dt_spring_R","beamDamp":0},
-          ["rh1r", "r1rr", {"name":"spring_RR", "precompressionRange":0.097,"soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.2,"decayFactor":30,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
-          ["rh1l", "r1ll", {"name":"spring_RL", "precompressionRange":0.097,"soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.2,"decayFactor":30,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
+          ["rh1r", "r1rr", {"name":"spring_RR", "precompressionRange":"$=0.097 + $dt_rideheight_R * 0.92 - 3600 * (1 / 34000 - 1 / $dt_spring_R)","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.2,"decayFactor":30,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
+          ["rh1l", "r1ll", {"name":"spring_RL", "precompressionRange":"$=0.097 + $dt_rideheight_R * 0.92 - 3600 * (1 / 34000 - 1 / $dt_spring_R)","soundFile":"event:>Vehicle>Suspension>car_modn_med_01>spring_compress_01","colorFactor":0.4,"attackFactor":40,"volumeFactor":2.2,"decayFactor":30,"noiseFactor":0.01,"pitchFactor":0.4,"maxStress":5600}],
           {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
     ],
 },

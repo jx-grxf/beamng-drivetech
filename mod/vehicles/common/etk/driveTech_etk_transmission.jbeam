@@ -1,5 +1,5 @@
 {
-// DriveTech: ZF 8HP50 8-speed automatic for the ETK family (BMW 320i/330i/340i, 320d).
+// DriveTech: ZF 8HP50 8-speed automatic for the ETK family (BMW 320i/330i/340i, 316d/318d/320d/325d).
 // Same part as the stock ETK 8-speed automatic (which has the 8HP70 ratios of the 330d / 335d),
 // only the gear ratios differ. Source: BMW Group technical data F31 LCI (11/2018).
 
@@ -141,6 +141,168 @@
          {"group":"etk_transmission"},
          {"nodeWeight":42},
          ["tra1", 0.0, -0.36, 0.33],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--TRANSMISSION CONE--
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":15001000,"beamDamp":500},
+          {"beamDeform":250000,"beamStrength":"FLT_MAX"},
+          ["tra1","e1r"],
+          ["tra1","e1l"],
+          ["tra1","e3r"],
+          ["tra1","e3l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+
+// DriveTech: BMW 6-speed manuals (F31 LCI 318i, 320i, 316d, 318d, 320d). Same parts as the stock
+// ETK 6-speed manuals, the gear ratios are sliders so every configuration gets its own BMW gearing.
+// Defaults: 320i (petrol) and 316d / 318d (diesel). Source: BMW technical data BMW 3er Touring 09/2018.
+"etk_transmission_6M_drivetech": {
+    "information":{
+        "authors":"BeamNG, jx-grxf",
+        "name":"DriveTech 6-Speed Manual (BMW)",
+        "value":1100,
+    },
+    "slotType": "etk_transmission",
+    "slots": [
+        ["type", "default", "description"],
+        ["etk_flywheel","etk_flywheel","Flywheel", {"coreSlot":true}],
+        ["etk_transfer_case","etk_transfer_case_RWD", "Transfer Case"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$dt_6mt_1", "range", ":1", "DriveTech", 4.002, 3.0, 5.0, "1st gear", "318i: 4.552, 320i / 316d / 318d: 4.002, 320d: 4.110", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_2", "range", ":1", "DriveTech", 2.13, 1.8, 3.0, "2nd gear", "318i: 2.548, 320i: 2.130, 316d / 318d: 2.108, 320d: 2.248", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_3", "range", ":1", "DriveTech", 1.395, 1.2, 2.0, "3rd gear", "318i: 1.659, 320i / 316d / 318d: 1.395, 320d: 1.403", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_4", "range", ":1", "DriveTech", 1.0, 0.9, 1.4, "4th gear", "318i: 1.230, all others: 1.000", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_5", "range", ":1", "DriveTech", 0.78, 0.7, 1.1, "5th gear", "318i: 1.000, 320i / 316d / 318d: 0.780, 320d: 0.802", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_6", "range", ":1", "DriveTech", 0.668, 0.6, 0.9, "6th gear", "318i: 0.830, 320i / 316d / 318d: 0.668, 320d: 0.659", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_R", "range", ":1", "DriveTech", 3.647, 3.0, 4.5, "Reverse gear", "318i: 4.138, 320i / 316d / 318d: 3.647, 320d: 3.727", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+        ["manualGearbox", "gearbox", "clutch", 1],
+    ],
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":["$=-$dt_6mt_R", 0, "$dt_6mt_1", "$dt_6mt_2", "$dt_6mt_3", "$dt_6mt_4", "$dt_6mt_5", "$dt_6mt_6"],
+        "friction": 1.13,
+        "dynamicFriction": 0.00115,
+        "torqueLossCoef": 0.0152,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out",
+
+        "visualPositionRelativeParent":[0,0.4,0]
+    },
+    "vehicleController": {
+        "shiftDownRPMOffsetCoef":1.2,
+        "calculateOptimalLoadShiftPoints": true,
+        "lowShiftDownRPM":[0,0,0,1400,1500,1500,1400,1300],
+        "lowShiftUpRPM":[0,0,2800,2600,2500,2350,2200],
+        "clutchLaunchStartRPM": 2000,
+        "clutchLaunchTargetRPM": 2500,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk_transmission", ["etk_engine","etk_transmission"],[]{"pos":{"x":0,"y":0,"z":0}}],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //--6 Speed Manual--
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"etk_transmission"},
+         {"nodeWeight":33},
+         ["tra1", 0.0, -0.36, 0.375],
+         {"group":""},
+    ],
+    "beams": [
+          ["id1:", "id2:"],
+          //--TRANSMISSION CONE--
+          {"beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+          {"beamSpring":15001000,"beamDamp":500},
+          {"beamDeform":250000,"beamStrength":"FLT_MAX"},
+          ["tra1","e1r"],
+          ["tra1","e1l"],
+          ["tra1","e3r"],
+          ["tra1","e3l"],
+          {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1.0, "beamShortBound":1.0},
+    ],
+},
+"etk_transmission_6M_diesel_drivetech": {
+    "information":{
+        "authors":"BeamNG, jx-grxf",
+        "name":"DriveTech Diesel 6-Speed Manual (BMW)",
+        "value":1100,
+    },
+    "slotType": "etk_transmission",
+    "slots": [
+        ["type", "default", "description"],
+        ["etk_flywheel","etk_flywheel_heavy","Flywheel", {"coreSlot":true}],
+        ["etk_transfer_case","etk_transfer_case_RWD", "Transfer Case"],
+    ],
+    "variables": [
+        ["name", "type", "unit", "category", "default", "min", "max", "title", "description"],
+        ["$dt_6mt_1", "range", ":1", "DriveTech", 4.002, 3.0, 5.0, "1st gear", "318i: 4.552, 320i / 316d / 318d: 4.002, 320d: 4.110", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_2", "range", ":1", "DriveTech", 2.108, 1.8, 3.0, "2nd gear", "318i: 2.548, 320i: 2.130, 316d / 318d: 2.108, 320d: 2.248", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_3", "range", ":1", "DriveTech", 1.395, 1.2, 2.0, "3rd gear", "318i: 1.659, 320i / 316d / 318d: 1.395, 320d: 1.403", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_4", "range", ":1", "DriveTech", 1.0, 0.9, 1.4, "4th gear", "318i: 1.230, all others: 1.000", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_5", "range", ":1", "DriveTech", 0.78, 0.7, 1.1, "5th gear", "318i: 1.000, 320i / 316d / 318d: 0.780, 320d: 0.802", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_6", "range", ":1", "DriveTech", 0.668, 0.6, 0.9, "6th gear", "318i: 0.830, 320i / 316d / 318d: 0.668, 320d: 0.659", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+        ["$dt_6mt_R", "range", ":1", "DriveTech", 3.647, 3.0, 4.5, "Reverse gear", "318i: 4.138, 320i / 316d / 318d: 3.647, 320d: 3.727", {"stepDis":0.001, "subCategory":"6-speed manual"}],
+    ],
+    "powertrain": [
+        ["type", "name", "inputName", "inputIndex"],
+        ["frictionClutch", "clutch", "mainEngine", 1],
+        ["manualGearbox", "gearbox", "clutch", 1],
+    ],
+    "gearbox": {
+        "uiName":"Gearbox",
+        "gearRatios":["$=-$dt_6mt_R", 0, "$dt_6mt_1", "$dt_6mt_2", "$dt_6mt_3", "$dt_6mt_4", "$dt_6mt_5", "$dt_6mt_6"],
+        "friction": 1.13,
+        "dynamicFriction": 0.00115,
+        "torqueLossCoef": 0.0152,
+        "gearboxNode:":["tra1"],
+
+        "gearWhineCoefsInput":  [0.60, 0.00, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12],
+        "gearWhineCoefsOutput": [0.00, 0.00, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24],
+        "gearWhineInputEvent": "event:>Vehicle>Transmission>helical_01>twine_in",
+        "gearWhineOutputEvent": "event:>Vehicle>Transmission>helical_01>twine_out",
+
+        "visualPositionRelativeParent":[0,0.4,0]
+    },
+    "vehicleController": {
+        "shiftDownRPMOffsetCoef":1.2,
+        "calculateOptimalLoadShiftPoints": true,
+        "lowShiftDownRPM":[0,0,0,1300,1200,1100,1000,1000],
+        "lowShiftUpRPM":[0,0,2100,1900,1800,1700,1700],
+        "clutchLaunchStartRPM": 1500,
+        "clutchLaunchTargetRPM": 2000,
+    },
+    "flexbodies": [
+        ["mesh", "[group]:", "nonFlexMaterials"],
+        ["etk_transmission", ["etk_engine","etk_transmission"],[]{"pos":{"x":0,"y":0,"z":0}}],
+    ],
+    "nodes": [
+         ["id", "posX", "posY", "posZ"],
+         //--6 Speed Manual--
+         {"selfCollision":false},
+         {"collision":true},
+         {"nodeMaterial":"|NM_METAL"},
+         {"frictionCoef":0.5},
+         {"group":"etk_transmission"},
+         {"nodeWeight":35},
+         ["tra1", 0.0, -0.36, 0.375],
          {"group":""},
     ],
     "beams": [

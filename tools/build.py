@@ -64,6 +64,19 @@ def validate():
     for root in (MOD, MOD_BUS):
         problems += validate_tree(root)
     problems += check_bus_generated()
+    problems += check_etk_generated()
+    return problems
+
+
+def check_etk_generated():
+    """The F31 ECUs and configs are generated; a hand edit would be lost on the next run of gen_etk.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen_etk
+    problems = []
+    for rel, expected in gen_etk.outputs().items():
+        path = os.path.join(MOD, rel)
+        if not os.path.exists(path) or open(path, encoding="utf-8").read() != expected:
+            problems.append(f"{rel}: out of date, run python tools/gen_etk.py")
     return problems
 
 

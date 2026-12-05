@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 42500,
+  "Configuration": "DriveTech 320i xDrive Touring",
+  "Description": "BMW-style 320i xDrive Touring (184 PS / 290 Nm (BMW Steptronic: 270 Nm), ZF 8HP50, 2.813 final drive, BMW data: 0-100 km/h 7.9 s, 223 km/h) with the DriveTech chassis.",
+  "Drivetrain": "AWD"
+}

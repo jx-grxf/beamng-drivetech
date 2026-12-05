@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 46000,
+  "Configuration": "DriveTech 325d Touring",
+  "Description": "BMW-style 325d Touring (224 PS / 450 Nm, ZF 8HP50, 2.813 final drive, approximate data: 0-100 km/h 6.3 s, 240 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

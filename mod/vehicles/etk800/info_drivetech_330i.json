@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Automatic",
+  "Population": 0,
+  "Value": 47000,
+  "Configuration": "DriveTech 330i Touring",
+  "Description": "BMW-style 330i Touring (252 PS / 350 Nm, ZF 8HP50, 2.813 final drive, BMW data: 0-100 km/h 5.9 s, 250 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

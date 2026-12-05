@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Manual",
+  "Population": 0,
+  "Value": 38000,
+  "Configuration": "DriveTech 318d Touring (manual)",
+  "Description": "BMW-style 318d Touring (150 PS / 320 Nm, 6-speed manual, 3.231 final drive, BMW data: 0-100 km/h 9.0 s, 210 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}

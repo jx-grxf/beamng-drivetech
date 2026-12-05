@@ -1,0 +1,13 @@
+{
+  "Body Style": "Wagon",
+  "Config Type": "Custom",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Propulsion": "ICE",
+  "Transmission": "Manual",
+  "Population": 0,
+  "Value": 40000,
+  "Configuration": "DriveTech 320d Touring (manual)",
+  "Description": "BMW-style 320d Touring (190 PS / 400 Nm, 6-speed manual, 3.154 final drive, BMW data: 0-100 km/h 7.7 s, 230 km/h) with the DriveTech chassis.",
+  "Drivetrain": "RWD"
+}
