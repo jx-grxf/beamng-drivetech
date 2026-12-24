@@ -8,7 +8,7 @@ Driving experience control · DSC / DTC / DSC OFF · xDrive · realistic automat
 
 ![BeamNG.drive](https://img.shields.io/badge/BeamNG.drive-0.39-orange)
 ![Lua](https://img.shields.io/badge/Lua-LuaJIT%202.1-blue)
-![Tests](https://img.shields.io/badge/tests-34%20passing-brightgreen)
+![CI](https://github.com/jx-grxf/beamng-drivetech/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 </div>
